@@ -6,14 +6,14 @@ export const SITE = {
   name: 'noticiasde.ia',
   tagline: 'IA explicada por un developer.',
   description:
-    'Blog de inteligencia artificial, cloud y desarrollo en español. Artículos de un software developer que va camino de AI & Cloud engineer.',
+    'Blog de inteligencia artificial, IoT, datos y desarrollo en español. Artículos de un software developer que programa cobots y va camino de IoT, IA y datos.',
 };
 
 export const AUTHOR = {
   name: 'Adnan',
   github: 'adnanbkz',
-  role: 'Software developer · camino a AI & Cloud engineer',
-  bio: 'Llevo 2 años programando de forma profesional. Ahora estoy aprendiendo en público todo lo que necesito para ser AI & Cloud engineer: modelos, agentes, infraestructura y despliegue. Aquí lo cuento sin humo.',
+  role: 'Software developer · IoT, IA y datos',
+  bio: 'Llevo 2 años programando de forma profesional. Ahora estoy aprendiendo en público todo lo que necesito para trabajar en IoT, IA y datos: conectar máquinas, recoger lo que pasa en ellas y sacarle partido con IA. Aquí lo cuento sin humo.',
   photo: '/redes/adnan.webp' as string | null,
 };
 
@@ -73,7 +73,7 @@ export const WORK = {
   intro: 'Actualmente trabajo implementando software en entornos reales, en la industria de los robots colaborativos. Estos brazos trabajan al lado de personas, sin jaulas. Yo me encargo de implementar funciones usando programación, matemáticas y física.',
   facts: [
     { label: 'Qué hago', value: 'Full Stack Software Developer, especializado en Java y Maven.' },
-    { label: 'Con qué', value: 'Universal Robots, Java, URScript, lenguaje de PLC y las comunicaciones entre las fuentes de soldadura y la unidad de control del cobot.' },
+    { label: 'Con qué', value: 'Universal Robots, Java, URScript, lenguaje de PLC y las comunicaciones entre el cobot y los equipos que lo rodean.' },
     { label: 'Lo que más me gusta', value: 'Ver el código en un entorno real me apasiona. Es un feedback constante :)' },
   ],
   photo: '/redes/cobots.webp' as string | null,
@@ -82,8 +82,8 @@ export const WORK = {
 // ─── Proyectos destacados. `img` = captura en /public/proyectos/ ───
 export const PROJECTS = [
   {
-    name: 'Cobots de soldadura',
-    what: 'He implementado tecnologías punteras en el mundo de los cobots y la soldadura, como MultiLayer, Touch Sensing y Matrix Replica, diseñando las interfaces y el contenido que hay dentro.',
+    name: 'Cobots',
+    what: 'He implementado tecnologías punteras en el mundo de los cobots, como MultiLayer, Touch Sensing y Matrix Replica, diseñando las interfaces y el contenido que hay dentro.',
     stack: ['Universal Robots', 'Java', 'Maven', 'URScript', 'PLC'],
     img: '/proyectos/cobots.webp' as string | null, url: '', cta: '',
   },
@@ -115,6 +115,6 @@ export const STORY = [
   { when: '2024', title: 'Empiezo como software developer', text: 'Primer trabajo programando de forma profesional.' },
   { when: '2025', title: 'Llego a los cobots', text: 'Software para robots que trabajan al lado de personas.' },
   { when: '2026', title: 'Nace noticiasde.ia', text: 'Reels de un minuto explicando IA en español, y este blog.' },
-  { when: '2027', title: 'Expandir conocimiento', text: 'Entrar a ingeniería informática con el foco de ser ingeniero en cloud.' },
-  { when: 'Meta', title: 'Azure y AWS Cloud Engineer + IA', text: 'Diseñar y llevar a producción sistemas en la nube con IA.' },
+  { when: '2027', title: 'Expandir conocimiento', text: 'Entrar a ingeniería informática con el foco en IoT, IA y datos.' },
+  { when: 'Meta', title: 'IoT + IA + Datos', text: 'Conectar máquinas y sensores, recoger sus datos y convertirlos en decisiones con IA.' },
 ];
