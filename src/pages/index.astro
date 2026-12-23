@@ -13,7 +13,7 @@ const net = (id: string) => SOCIALS.find((s) => s.id === id)!;
 const spots = [
   { x: 80, y: 11, w: 172, d: 1.1, r: 4,  mx: 64, my: 11, mw: 104 },
   { x: 21, y: 6,  w: 112, d: .45, r: -5, mx: 0,  my: 0,  mw: 0 },
-  { x: 87, y: 56, w: 128, d: .75, r: -3, mx: 74, my: 71, mw: 78 },
+  { x: 79, y: 58, w: 128, d: .75, r: -3, mx: 74, my: 71, mw: 78 },
   { x: 25, y: 71, w: 108, d: .55, r: 6,  mx: 0,  my: 0,  mw: 0 },
 ];
 type Mix = { kind: 'project' | 'post'; title: string; tags: string[]; href: string; ext: boolean; img?: string | null; post?: (typeof posts)[number] };
@@ -62,16 +62,9 @@ const short = (t: string) => (t.length > 58 ? t.slice(0, 56).replace(/[\s,:;]+\S
       <a class="fl fl-me" href="#trayectoria" style="--x:6%;--y:53%;--w:186;--d:.9;--r:-4deg;--mx:5%;--my:68%;--mw:112;--i:6" data-d=".9" aria-label="Abrir mi trayectoria">
         <span class="fl-in">
           <span class="fl-bubble fl-bubble-me">Mi historia</span>
-          <span class="fl-photo"><img src={AUTHOR.photo ?? '/img/mascota-cara.png'} alt="Adnan" width="614" height="768" /></span>
+          <span class="fl-photo"><img src={AUTHOR.photo} alt="Adnan" width="614" height="768" /></span>
         </span>
       </a>
-
-      <button class="fl fl-mascot" type="button" style="--x:69%;--y:63%;--w:180;--d:1.3;--r:0deg;--mx:40%;--my:77%;--mw:96;--i:7" data-d="1.3" aria-label="Saludar a la mascota">
-        <span class="fl-in">
-          <span class="fl-bubble" aria-live="polite">¡Hola! 👋</span>
-          <img src="/img/mascota.webp" alt="La mascota de noticiasde.ia saludando" width="700" height="595" />
-        </span>
-      </button>
     </div>
 
     <a class="hero-scroll" href="#hago" aria-label="Bajar a lo que hago"><span></span></a>
@@ -87,7 +80,7 @@ const short = (t: string) => (t.length > 58 ? t.slice(0, 56).replace(/[\s,:;]+\S
             <div class="sc-card-in">
               <a class="sc-link" href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined}>
                 <span class="sc-media">
-                  {c.kind === 'post' && c.post ? <Cover slug={c.post.id} category={c.post.data.category} cover={c.post.data.cover} mascot={!c.post.data.cover} /> :
+                  {c.kind === 'post' && c.post ? <Cover slug={c.post.id} category={c.post.data.category} cover={c.post.data.cover} /> :
                    c.img ? <img src={c.img} alt="" loading="lazy" /> : null}
                 </span>
                 <span class="sc-tags"><span class="sc-kind">{c.kind === 'post' ? 'Artículo' : 'Proyecto'}</span>{c.tags.map((t) => <span>{t}</span>)}</span>
@@ -109,7 +102,7 @@ const short = (t: string) => (t.length > 58 ? t.slice(0, 56).replace(/[\s,:;]+\S
 
   <!-- ───────── Ficha de contacto ───────── -->
   <section class="contact wrap" id="contacto">
-    <div class="ct-photo"><img src={AUTHOR.photo ?? '/img/mascota.webp'} alt="Adnan" loading="lazy" width="614" height="768" /></div>
+    <div class="ct-photo"><img src={AUTHOR.photo} alt="Adnan" loading="lazy" width="614" height="768" /></div>
     <div class="ct-card">
       <h2><span>¿Te gusta la IA</span><em>contada sin humo?</em></h2>
       <ul class="ct-links">
@@ -135,7 +128,7 @@ const short = (t: string) => (t.length > 58 ? t.slice(0, 56).replace(/[\s,:;]+\S
     <div class="tray-in">
       <button class="tray-close" type="button" aria-label="Cerrar trayectoria">Cerrar <span aria-hidden="true">×</span></button>
       <div class="tray-head">
-        <img src={AUTHOR.photo ?? '/img/mascota-cara.png'} alt="" width="96" height="96" />
+        <img src={AUTHOR.photo} alt="" width="96" height="96" />
         <div>
           <p class="tray-eyebrow">Mi trayectoria</p>
           <h2 id="tray-title">{AUTHOR.name}</h2>
@@ -194,11 +187,6 @@ const short = (t: string) => (t.length > 58 ? t.slice(0, 56).replace(/[\s,:;]+\S
           };
           loop();
         }
-        // La mascota saluda y dice cosas al hacer clic
-        const m = hero.querySelector('.fl-mascot'), bub = m?.querySelector('.fl-bubble');
-        const lines = ['¡Hola! 👋', 'Soy la mascota de noticiasde.ia', '¿Has visto el reel del Flipper One?', 'Pásate por los artículos 📚', '¡Cosquillas no! 😂'];
-        let n = 0;
-        m?.addEventListener('click', () => { n = (n + 1) % lines.length; bub.textContent = lines[n]; m.classList.remove('is-jump'); void m.offsetWidth; m.classList.add('is-jump'); });
       }
 
       /* ── Carrusel fijado: las tarjetas cruzan la pantalla en 3D al hacer scroll ── */

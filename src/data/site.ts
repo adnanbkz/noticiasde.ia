@@ -14,7 +14,7 @@ export const AUTHOR = {
   github: 'adnanbkz',
   role: 'Software developer · IoT, IA y datos',
   bio: 'Llevo 2 años programando de forma profesional. Ahora estoy aprendiendo en público todo lo que necesito para trabajar en IoT, IA y datos: conectar máquinas, recoger lo que pasa en ellas y sacarle partido con IA. Aquí lo cuento sin humo.',
-  photo: '/redes/adnan.webp' as string | null,
+  photo: '/redes/adnan.webp',
 };
 
 // Email de contacto (sale en la ficha de contacto).

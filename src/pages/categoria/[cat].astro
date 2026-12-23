@@ -16,7 +16,7 @@ const posts = (await getCollection('articulos', ({ data }) => !data.draft && dat
   </section>
   <section class="wrap more-posts">
     {posts.length ? (<>
-      <div class="band-grid"><PostCard post={posts[0]} variant="big" mascot /><div class="band-list">{posts.slice(1, 4).map((p) => <PostCard post={p} variant="row" />)}</div></div>
+      <div class="band-grid"><PostCard post={posts[0]} variant="big" /><div class="band-list">{posts.slice(1, 4).map((p) => <PostCard post={p} variant="row" />)}</div></div>
       {posts.length > 4 && <div class="grid-3" style="margin-top:3rem">{posts.slice(4).map((p) => <PostCard post={p} />)}</div>}
     </>) : <p class="muted">Todavía no hay artículos aquí. Estoy escribiendo el primero.</p>}
   </section>
