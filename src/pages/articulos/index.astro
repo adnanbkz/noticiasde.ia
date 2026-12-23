@@ -28,7 +28,7 @@ const fmt = (d: Date) => d.toLocaleDateString('es-ES', { day: 'numeric', month: 
   </section>
 
   <section class="wrap hero">
-    <PostCard post={hero} variant="overlay" mascot />
+    <PostCard post={hero} variant="overlay" />
     <aside class="hero-side">
       <h2 class="side-title">Recién escrito</h2>
       {side.map((p) => <PostCard post={p} variant="row" />)}
