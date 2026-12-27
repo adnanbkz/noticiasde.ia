@@ -13,6 +13,8 @@ npx astro dev
 
 - Tus datos, proyectos, redes y huecos de fotos: `src/data/site.ts`
 - Artículos (Markdown escrito a mano): `src/content/articulos/*.md`
+- Versión en inglés (`/en/`): tus textos en `src/data/site.en.ts`, botones y menús en `src/data/i18n.ts`
+- Artículos en inglés: `src/content/articles/*.md`, traducidos con IA a partir de los originales. `translationOf` indica el archivo español del que salen
 - Fotos: súbelas a `public/redes/` o `public/proyectos/` y pon la ruta en `src/data/site.ts`
 - Estilos: `src/styles/global.css`
 

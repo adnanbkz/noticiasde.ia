@@ -15,13 +15,18 @@ import '@fontsource/instrument-serif/400-italic.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE } from '../data/site';
-interface Props { title?: string; description?: string; home?: boolean; }
+import { data, urls, type Lang } from '../data/i18n';
+// `alt`: la misma página en cada idioma. Sin él, el cambio de idioma lleva a la portada del otro.
+interface Props { title?: string; description?: string; home?: boolean; lang?: Lang; alt?: Record<Lang, string>; }
+const { lang = 'es', alt } = Astro.props;
+const { SITE } = data(lang);
 const { title, description = SITE.description, home = false } = Astro.props;
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const otherHref = alt?.[other] ?? urls.home(other);
 const full = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.tagline}`;
 ---
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -29,13 +34,18 @@ const full = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.taglin
   <title>{full}</title>
   <meta name="description" content={description} />
   <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title={SITE.name} href={urls.rss(lang)} />
+  {alt && (<>
+    <link rel="alternate" hreflang="es" href={alt.es} />
+    <link rel="alternate" hreflang="en" href={alt.en} />
+    <link rel="alternate" hreflang="x-default" href={alt.es} />
+  </>)}
   <meta property="og:title" content={full} />
   <meta property="og:description" content={description} />
 </head>
 <body>
-  <Header />
+  <Header lang={lang} otherHref={otherHref} />
   <main class={home ? 'is-home' : 'has-pill'}><slot /></main>
-  <Footer />
+  <Footer lang={lang} otherHref={otherHref} />
 </body>
 </html>

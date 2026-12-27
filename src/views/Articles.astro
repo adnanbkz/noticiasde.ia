@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import type { CatId } from '../data/site';
+import { data, urls, getPosts, formatDate, T, type Lang } from '../data/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const { CATEGORIES } = data(lang);
+const all = await getPosts(lang);
+const hero = all.find((p) => p.data.featured) ?? all[0];
+const side = all.filter((p) => p !== hero).slice(0, 4);
+const bands: CatId[] = ['agentes', 'cloud', 'seguridad', 'camino'];
+const byCat = (k: CatId) => all.filter((p) => p.data.category === k && p !== hero);
+const counts = Object.fromEntries(Object.keys(CATEGORIES).map((k) => [k, all.filter((p) => p.data.category === k).length]));
+const usedCats = (Object.entries(CATEGORIES) as [CatId, (typeof CATEGORIES)[CatId]][]).filter(([k]) => counts[k] > 0);
+const fmt = (d: Date) => formatDate(lang, d, { day: 'numeric', month: 'short' });
+---
+<Base title={t.articles} description={t.articlesDesc} lang={lang} alt={{ es: urls.articles('es'), en: urls.articles('en') }}>
+  <div class="ticker-bar">
+    <div class="wrap ticker">
+      <span class="ticker-label">{t.latest}</span>
+      <div class="ticker-track"><div class="ticker-run">
+        {[...all.slice(0, 6), ...all.slice(0, 6)].map((p) => <a href={urls.post(lang, p.id)}><b>{fmt(p.data.date)}</b>{p.data.title}</a>)}
+      </div></div>
+    </div>
+  </div>
+
+  <section class="wrap mag-head">
+    <h1>{t.articles}</h1>
+    <p class="lead">{t.articlesLead}</p>
+  </section>
+
+  <section class="wrap hero">
+    <PostCard lang={lang} post={hero} variant="overlay" />
+    <aside class="hero-side">
+      <h2 class="side-title">{t.justWritten}</h2>
+      {side.map((p) => <PostCard lang={lang} post={p} variant="row" />)}
+    </aside>
+  </section>
+
+  <nav class="wrap cat-pills" aria-label={t.sections}>
+    {usedCats.map(([k, c]) => (
+      <a href={urls.category(lang, k)} style={`--c:${c.color}`}><span class="dot"></span>{c.name}<span class="n">{counts[k]}</span></a>
+    ))}
+  </nav>
+
+  {bands.map((k, i) => { const ps = byCat(k); if (!ps.length) return null; const c = CATEGORIES[k]; return (
+    <section class={`wrap band ${i % 2 ? 'band-rev' : ''}`} style={`--c:${c.color}`}>
+      <div class="band-head"><h2 class="section-title"><span class="dot"></span>{c.name}</h2><p>{c.blurb}</p><a class="arrow-link" href={urls.category(lang, k)}>{t.seeSection}</a></div>
+      <div class="band-grid">
+        <PostCard lang={lang} post={ps[0]} variant="big" />
+        <div class="band-list">{ps.slice(1, 4).map((p) => <PostCard lang={lang} post={p} variant="row" />)}</div>
+      </div>
+    </section>); })}
+
+  <section class="wrap archive">
+    <h2 class="section-title">{t.allArticles}</h2>
+    <div class="filters" role="group" aria-label={t.filterBy}>
+      <button type="button" class="on" data-f="all">{t.all}</button>
+      {usedCats.map(([k, c]) => <button type="button" data-f={k} style={`--c:${c.color}`}>{c.short}</button>)}
+    </div>
+    <div class="grid-3" id="archive">{all.map((p) => <div data-cat={p.data.category}><PostCard lang={lang} post={p} /></div>)}</div>
+  </section>
+  <script is:inline>
+    document.querySelectorAll('.filters button').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.filters button').forEach((x) => x.classList.toggle('on', x === b));
+      document.querySelectorAll('#archive > div').forEach((el) => { el.hidden = b.dataset.f !== 'all' && el.dataset.cat !== b.dataset.f; });
+    }));
+  </script>
+</Base>

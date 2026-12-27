@@ -1,10 +1,11 @@
 ---
 // Portada automática dibujada en SVG según la categoría.
 // Si el artículo trae `cover`, se usa la imagen en su lugar.
-import { CATEGORIES, type CatId } from '../data/site';
-interface Props { slug: string; category: CatId; cover?: string; alt?: string; class?: string }
-const { slug, category, cover, alt = '', class: cls = '' } = Astro.props;
-const c = CATEGORIES[category];
+import type { CatId } from '../data/site';
+import { data, type Lang } from '../data/i18n';
+interface Props { lang: Lang; slug: string; category: CatId; cover?: string; alt?: string; class?: string }
+const { lang, slug, category, cover, alt = '', class: cls = '' } = Astro.props;
+const c = data(lang).CATEGORIES[category];
 let seed = [...slug].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
 const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
 const id = `g${slug.replace(/[^a-z0-9]/gi, '')}`;

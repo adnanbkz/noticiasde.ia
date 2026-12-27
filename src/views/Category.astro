@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import type { CatId } from '../data/site';
+import { data, urls, getPosts, T, type Lang } from '../data/i18n';
+interface Props { lang: Lang; cat: CatId }
+const { lang, cat } = Astro.props;
+const t = T[lang]; const c = data(lang).CATEGORIES[cat];
+const posts = (await getPosts(lang)).filter((p) => p.data.category === cat);
+const translated = (await getPosts(lang === 'es' ? 'en' : 'es')).some((p) => p.data.category === cat);
+const alt = translated ? { es: urls.category('es', cat), en: urls.category('en', cat) } : undefined;
+---
+<Base title={c.name} description={c.blurb} lang={lang} alt={alt}>
+  <section class="cat-hero" style={`--c:${c.color};--c2:${c.color2}`}>
+    <div class="wrap"><p class="crumbs"><a href={urls.articles(lang)}>{t.articles}</a></p><h1>{c.name}</h1><p class="count">{t.count(posts.length)}</p><p class="lead">{c.blurb}</p></div>
+  </section>
+  <section class="wrap more-posts">
+    {posts.length ? (<>
+      <div class="band-grid"><PostCard lang={lang} post={posts[0]} variant="big" /><div class="band-list">{posts.slice(1, 4).map((p) => <PostCard lang={lang} post={p} variant="row" />)}</div></div>
+      {posts.length > 4 && <div class="grid-3" style="margin-top:3rem">{posts.slice(4).map((p) => <PostCard lang={lang} post={p} />)}</div>}
+    </>) : <p class="muted">{t.emptyCat}</p>}
+  </section>
+</Base>

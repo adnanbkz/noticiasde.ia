@@ -1,0 +1,9 @@
+---
+import Category from '../../../views/Category.astro';
+import { getPosts, urls } from '../../../data/i18n';
+export async function getStaticPaths() {
+  const used = [...new Set((await getPosts('en')).map((p) => p.data.category))];
+  return used.map((cat) => ({ params: { cat: urls.catSlug('en', cat) }, props: { cat } }));
+}
+---
+<Category lang="en" cat={Astro.props.cat} />

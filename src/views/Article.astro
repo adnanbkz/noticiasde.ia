@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import PostCard from '../components/PostCard.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { render } from 'astro:content';
+import { data, urls, originalId, formatDate, T, type Lang, type Post } from '../data/i18n';
+// `other` es el mismo artículo en el otro idioma, si está traducido.
+interface Props { lang: Lang; post: Post; posts: Post[]; other?: Post }
+const { lang, post, posts, other } = Astro.props;
+const t = T[lang];
+const { CATEGORIES, AUTHOR, SOCIALS } = data(lang);
+const alt = other && (lang === 'es'
+  ? { es: urls.post('es', post.id), en: urls.post('en', other.id) }
+  : { es: urls.post('es', other.id), en: urls.post('en', post.id) });
+const { Content, headings } = await render(post);
+const d = post.data; const cat = CATEGORIES[d.category];
+const mins = Math.max(2, Math.round((post.body ?? '').split(/\s+/).length / 200));
+const date = formatDate(lang, d.date, { day: 'numeric', month: 'long', year: 'numeric' });
+const related = posts.filter((p) => p.id !== post.id).sort((a, b) => (b.data.category === d.category ? 1 : 0) - (a.data.category === d.category ? 1 : 0) || +b.data.date - +a.data.date).slice(0, 3);
+const toc = headings.filter((h) => h.depth === 2);
+---
+<Base title={d.title} description={d.description} lang={lang} alt={alt}>
+  <article class="post" style={`--c:${cat.color}`}>
+    <header class="wrap post-head">
+      <p class="crumbs"><a href={urls.articles(lang)}>{t.articles}</a><span aria-hidden="true">/</span><a href={urls.category(lang, d.category)}><span class="dot"></span>{cat.name}</a></p>
+      <h1>{d.title}</h1>
+      <p class="post-dek">{d.description}</p>
+      <div class="byline">
+        <img src={AUTHOR.photo} alt="" width="44" height="44" />
+        <div><strong>{AUTHOR.name}</strong><span class="muted"> · {date} · {mins} {t.minRead}</span></div>
+      </div>
+    </header>
+    <div class="wrap post-cover"><Cover lang={lang} slug={originalId(post)} category={d.category} cover={d.cover} alt={d.title} /></div>
+    <div class="wrap post-grid">
+      <aside class="post-aside">
+        {toc.length > 0 && (<nav class="toc"><p class="aside-title">{t.inThis}</p><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>)}
+        <div class="share"><p class="aside-title">{t.share}</p>
+          <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(d.title)}`} target="_blank" rel="noopener">X</a>
+          <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(Astro.url.href)}`} target="_blank" rel="noopener">LinkedIn</a>
+          <a href={`https://wa.me/?text=${encodeURIComponent(d.title)}`} target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </aside>
+      <div class="prose"><Content /></div>
+      {d.reelCover && (<aside class="post-reel">
+        <Placeholder img={d.reelCover} label={t.reelOf} hint={t.seeReel} href={d.reel ?? SOCIALS[0].url} />
+      </aside>)}
+    </div>
+    <div class="wrap post-foot">
+      {d.tags.length > 0 && <p class="tags">{d.tags.map((t) => <span>#{t}</span>)}</p>}
+      <div class="handnote">
+        <p class="muted">{t.errorA} <a href={SOCIALS.find((s) => s.id === 'instagram')!.url} target="_blank" rel="noopener">Instagram</a>.</p>
+      </div>
+    </div>
+  </article>
+  <section class="wrap more-posts">
+    <h2 class="section-title">{t.keepReading}</h2>
+    <div class="grid-3">{related.map((p) => <PostCard lang={lang} post={p} />)}</div>
+  </section>
+</Base>

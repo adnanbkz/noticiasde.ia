@@ -1,23 +1,27 @@
 ---
-import { SITE, SOCIALS, AUTHOR, STATS } from '../data/site';
+import { data, urls, T, type Lang } from '../data/i18n';
+interface Props { lang: Lang; otherHref: string }
+const { lang, otherHref } = Astro.props;
+const t = T[lang]; const home = urls.home(lang); const otherLang = lang === 'es' ? 'en' : 'es';
+const { SITE, SOCIALS, AUTHOR, STATS } = data(lang);
 const links = [
-  { href: '/articulos/', label: 'Artículos' },
-  { href: '/#hago', label: 'Lo que hago' },
-  { href: '/#trayectoria', label: 'Trayectoria' },
-  { href: '/#contacto', label: 'Contacto' },
-  { href: '/rss.xml', label: 'RSS' },
+  { href: urls.articles(lang), label: t.articles },
+  { href: `${home}#hago`, label: t.whatIDo },
+  { href: `${home}#trayectoria`, label: t.story },
+  { href: `${home}#contacto`, label: t.contact },
+  { href: urls.rss(lang), label: 'RSS' },
 ];
 ---
 <footer class="ft">
   <div class="wrap">
     <div class="ft-top">
       <div class="ft-brand">
-        <a class="ft-logo" href="/">noticiasde<em>.ia</em></a>
+        <a class="ft-logo" href={home}>noticiasde<em>.ia</em></a>
         <p>{SITE.tagline}</p>
       </div>
-      <nav class="ft-links" aria-label="Pie de página">
+      <nav class="ft-links" aria-label={t.footerNav}>
         <p class="ft-eyebrow">Links</p>
-        <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}<li><a href={otherHref} hreflang={otherLang} lang={otherLang}>{t.otherLang}</a></li></ul>
       </nav>
       <ul class="ft-nets">{SOCIALS.map((s) => (
         <li><a href={s.url} target="_blank" rel="noopener">{s.name}<span class="ft-arrow" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></a></li>
@@ -27,9 +31,9 @@ const links = [
 
     <div class="ft-legal">
       <span>© {new Date().getFullYear()} {AUTHOR.name} · {SITE.name}</span>
-      <a href="/rss.xml">RSS</a>
-      <span>Sin cookies de seguimiento</span>
-      <span>Hecho con Astro</span>
+      <a href={urls.rss(lang)}>RSS</a>
+      <span>{t.noTracking}</span>
+      <span>{t.madeWith}</span>
     </div>
   </div>
 </footer>

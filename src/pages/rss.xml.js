@@ -1,8 +1,8 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
-import { SITE } from '../data/site';
+import { data, getPosts, urls } from '../data/i18n';
 export async function GET(context) {
-  const posts = (await getCollection('articulos', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  const { SITE } = data('es');
+  const posts = await getPosts('es');
   return rss({ title: SITE.name, description: SITE.description, site: context.site,
-    items: posts.map((p) => ({ title: p.data.title, description: p.data.description, pubDate: p.data.date, link: `/articulos/${p.id}/` })) });
+    items: posts.map((p) => ({ title: p.data.title, description: p.data.description, pubDate: p.data.date, link: urls.post('es', p.id) })) });
 }

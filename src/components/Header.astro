@@ -1,33 +1,37 @@
 ---
 // Menú flotante: una píldora arriba en el centro con el logo y el botón MENÚ a la derecha.
 // Al abrirlo, la píldora crece y muestra los enlaces grandes y las redes.
-import { SOCIALS } from '../data/site';
+import { data, urls, T, type Lang } from '../data/i18n';
+interface Props { lang: Lang; otherHref: string }
+const { lang, otherHref } = Astro.props;
+const t = T[lang]; const home = urls.home(lang); const otherLang = lang === 'es' ? 'en' : 'es';
+const { SOCIALS } = data(lang);
 const big = [
-  { href: '/articulos/', label: 'Artículos' },
-  { href: '/#hago', label: 'Lo que hago' },
-  { href: '/#trayectoria', label: 'Trayectoria' },
+  { href: urls.articles(lang), label: t.articles },
+  { href: `${home}#hago`, label: t.whatIDo },
+  { href: `${home}#trayectoria`, label: t.story },
 ];
 const small = [
-  { href: '/#contacto', label: 'Contacto' },
-  { href: '/rss.xml', label: 'RSS' },
+  { href: `${home}#contacto`, label: t.contact },
+  { href: urls.rss(lang), label: 'RSS' },
 ];
 const nets = SOCIALS.filter((s) => ['tiktok', 'instagram', 'youtube'].includes(s.id));
 ---
 <header class="nav-pill" data-nav>
   <div class="np-bar">
-    <a class="np-logo" href="/" aria-label="noticiasde.ia, inicio">
+    <a class="np-logo" href={home} aria-label={t.homeLabel}>
       <span>noticiasde<em>.ia</em></span>
     </a>
     <button class="np-btn" type="button" aria-expanded="false" aria-controls="np-panel">
-      <span class="np-btn-open">Menú</span><span class="np-btn-close">Cerrar</span>
+      <span class="np-btn-open">{t.menu}</span><span class="np-btn-close">{t.close}</span>
       <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><circle cx="2.5" cy="2.5" r="1.6"/><circle cx="9.5" cy="2.5" r="1.6"/><circle cx="2.5" cy="9.5" r="1.6"/><circle cx="9.5" cy="9.5" r="1.6"/></svg>
     </button>
   </div>
   <div class="np-panel" id="np-panel">
     <div class="np-panel-in">
-      <nav aria-label="Principal">
+      <nav aria-label={t.mainNav}>
         <ul class="np-big">{big.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-        <ul class="np-small">{small.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        <ul class="np-small">{small.map((l) => <li><a href={l.href}>{l.label}</a></li>)}<li><a href={otherHref} hreflang={otherLang} lang={otherLang}>{t.otherLang}</a></li></ul>
       </nav>
       <ul class="np-nets">{nets.map((s) => (
         <li><a href={s.url} target="_blank" rel="noopener">{s.name}<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a></li>
