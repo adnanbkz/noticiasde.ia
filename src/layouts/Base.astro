@@ -36,9 +36,9 @@ const full = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.taglin
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="alternate" type="application/rss+xml" title={SITE.name} href={urls.rss(lang)} />
   {alt && (<>
-    <link rel="alternate" hreflang="es" href={alt.es} />
-    <link rel="alternate" hreflang="en" href={alt.en} />
-    <link rel="alternate" hreflang="x-default" href={alt.es} />
+    <link rel="alternate" hreflang="es" href={new URL(alt.es, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(alt.en, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alt.es, Astro.site)} />
   </>)}
   <meta property="og:title" content={full} />
   <meta property="og:description" content={description} />
